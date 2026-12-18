@@ -1,0 +1,2 @@
+conversion/assets/hgnetv2-b5-cls/hgnetv2-b5-cls.onnx filter=lfs diff=lfs merge=lfs -text
+conversion/assets/hgnetv2-b6-cls/hgnetv2-b6-cls.onnx filter=lfs diff=lfs merge=lfs -text

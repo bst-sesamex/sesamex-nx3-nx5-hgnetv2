@@ -1,0 +1,534 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-hgnetv2
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Model code and weights
+    source: PaddlePaddle/PaddleClas via timm
+    url: https://github.com/huggingface/pytorch-image-models
+    license: Apache-2.0
+  - component: Training data
+    source: ImageNet-1k (non-commercial research use)
+    url: https://image-net.org/download
+    license: Non-commercial research
+conversion_inputs:
+  included:
+  - path: conversion/assets/hgnetv2-b0-cls/hgnetv2-b0-cls.onnx
+    size: 24012045
+    sha256: 5551efe3c090d5f7e937c19204bd9b518b39f30df2c0e3662b36c936258324e9
+  - path: conversion/assets/hgnetv2-b1-cls/hgnetv2-b1-cls.onnx
+    size: 25395684
+    sha256: fcd695e6588cf267cddaf4559f5a4e3279d76a49cab60ed8841bcfa6432fdde4
+  - path: conversion/assets/hgnetv2-b2-cls/hgnetv2-b2-cls.onnx
+    size: 44907532
+    sha256: 5d0f979b2bf54cdc027fb19a244680d15face181ed8745b3b27e46d4a837c43a
+  - path: conversion/assets/hgnetv2-b3-cls/hgnetv2-b3-cls.onnx
+    size: 65189811
+    sha256: 3fee8f456b418243e6512b1b2a8c42d21b1ad0d9d570b94ff825dbb6c80bf1e8
+  - path: conversion/assets/hgnetv2-b4-cls/hgnetv2-b4-cls.onnx
+    size: 79141703
+    sha256: b8da87e8bbc64501d23ee52ff1e39326b8448f3c9425a3e717149dfaee33406c
+  - path: conversion/assets/hgnetv2-b5-cls/hgnetv2-b5-cls.onnx
+    size: 158164770
+    sha256: 00121fe1d2bf0ddd0c174e8b2b699da54f87e8e08da57db93ced7d55d19a942c
+  - path: conversion/assets/hgnetv2-b6-cls/hgnetv2-b6-cls.onnx
+    size: 300797589
+    sha256: aff71cca4bc9bc8856fc1a09738caec9fa0888a2da1eb4e3552e2bd11a0080e2
+  not_included: []
+tasks:
+  classify:
+  - hgnetv2-b0-cls
+  - hgnetv2-b1-cls
+  - hgnetv2-b2-cls
+  - hgnetv2-b3-cls
+  - hgnetv2-b4-cls
+  - hgnetv2-b5-cls
+  - hgnetv2-b6-cls
+models:
+  hgnetv2-b0-cls:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: hgnetv2-b0-cls-a1000
+          stage: null
+          path: model/a1000/hgnetv2-b0-cls-a1000
+          config: conversion/configs/a1000/hgnetv2-b0-cls-a1000/classify.yaml
+          benchmark: benchmarks/a1000/hgnetv2-b0-cls-a1000/classify.md
+          model_uid: 2486225351
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 224
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 8562029
+          files:
+            hgnetv2-b0-cls.ModelGraph.bin: 1a16d7b857afc9352c71a3c9c32fd202cd08c18d471e3bc15e2c6189db5a34fa
+            hgnetv2-b0-cls.ModelGraph.bin.txt: 8024328baec275b4ecc220c0e4ef7f5714e72d62927ac555dd08c77957bb0116
+            hgnetv2-b0-cls.meta: db231bdc9580a7f81a1fe3868c7ef236e349ce63c28be3acba030079162280ea
+            hgnetv2-b0-cls.sdag.bin: 08679780184dbaaed8a1b35242fd0f36fe4cce70478ce08331336c82381e5657
+            weights.bin: 818302e4bcebf81b30b29cb3a7f0cd996f464d4fe0e36c55cdffadc027a55085
+          board_status: supported
+      c1200:
+        parts:
+        - package: hgnetv2-b0-cls-c1200
+          stage: null
+          path: model/c1200/hgnetv2-b0-cls-c1200
+          config: conversion/configs/c1200/hgnetv2-b0-cls-c1200/classify.yaml
+          benchmark: benchmarks/c1200/hgnetv2-b0-cls-c1200/classify.md
+          model_uid: 1469903359
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 224
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 8559146
+          files:
+            hgnetv2-b0-cls.ModelGraph.bin: 1a16d7b857afc9352c71a3c9c32fd202cd08c18d471e3bc15e2c6189db5a34fa
+            hgnetv2-b0-cls.ModelGraph.bin.txt: 8024328baec275b4ecc220c0e4ef7f5714e72d62927ac555dd08c77957bb0116
+            hgnetv2-b0-cls.meta: 22fce9df47193938ce8371036bce08b0cdb2926f1c98f433f15ed905e719c5f6
+            hgnetv2-b0-cls.sdag.bin: b6e980c6eaab6785e6ef442431799457d53e492c1d2d75754539fcd4081974e3
+            weights.bin: 3065dec6294df16ab7afed5225201dd5d98be587939779a0d6e26637ec87d6c2
+          board_status: supported
+  hgnetv2-b1-cls:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: hgnetv2-b1-cls-a1000
+          stage: null
+          path: model/a1000/hgnetv2-b1-cls-a1000
+          config: conversion/configs/a1000/hgnetv2-b1-cls-a1000/classify.yaml
+          benchmark: benchmarks/a1000/hgnetv2-b1-cls-a1000/classify.md
+          model_uid: 2222571905
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 224
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 9065901
+          files:
+            hgnetv2-b1-cls.ModelGraph.bin: 1a16d7b857afc9352c71a3c9c32fd202cd08c18d471e3bc15e2c6189db5a34fa
+            hgnetv2-b1-cls.ModelGraph.bin.txt: 8024328baec275b4ecc220c0e4ef7f5714e72d62927ac555dd08c77957bb0116
+            hgnetv2-b1-cls.meta: 6c5ca66e00e24658b7fe88893d8357eeecae17c87614ed7c798da8687f10f120
+            hgnetv2-b1-cls.sdag.bin: 4cbe0aa35159b361b6310ae88390e4925b4df5023b7c6fc6365e305f83dce042
+            weights.bin: 6bdb514b56e6cda1e0f8945a158932b2a763c060628f033e1ca72db72a182424
+          board_status: supported
+      c1200:
+        parts:
+        - package: hgnetv2-b1-cls-c1200
+          stage: null
+          path: model/c1200/hgnetv2-b1-cls-c1200
+          config: conversion/configs/c1200/hgnetv2-b1-cls-c1200/classify.yaml
+          benchmark: benchmarks/c1200/hgnetv2-b1-cls-c1200/classify.md
+          model_uid: 37406589
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 224
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 9063016
+          files:
+            hgnetv2-b1-cls.ModelGraph.bin: 1a16d7b857afc9352c71a3c9c32fd202cd08c18d471e3bc15e2c6189db5a34fa
+            hgnetv2-b1-cls.ModelGraph.bin.txt: 8024328baec275b4ecc220c0e4ef7f5714e72d62927ac555dd08c77957bb0116
+            hgnetv2-b1-cls.meta: 180dd8ceefc914524c140be24e627787f853a81c0bc91572afa4dce260e62b26
+            hgnetv2-b1-cls.sdag.bin: 6a0f53fbb0970c32735967747a9e6baea622b06cda934384d4d3edf1a4b21587
+            weights.bin: e47de71b49a5b664520c53d62773cdac2f42644957a5bc143d0dfc379df7a472
+          board_status: supported
+  hgnetv2-b2-cls:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: hgnetv2-b2-cls-a1000
+          stage: null
+          path: model/a1000/hgnetv2-b2-cls-a1000
+          config: conversion/configs/a1000/hgnetv2-b2-cls-a1000/classify.yaml
+          benchmark: benchmarks/a1000/hgnetv2-b2-cls-a1000/classify.md
+          model_uid: 1598657083
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 224
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 14609934
+          files:
+            hgnetv2-b2-cls.ModelGraph.bin: 6904a1548ac7b8a57f8e958215f8a362ba61ec85ce99e3a8e5d6e1888d1f058d
+            hgnetv2-b2-cls.ModelGraph.bin.txt: e90668ab97365f4c2bbdfa07f66ef597217892cbbed5a6dcfb9d254973fe6650
+            hgnetv2-b2-cls.meta: ee4040cba0f1fa79b6105d0b6109095bd25dbe9290c5e21a6abb33a06df25f86
+            hgnetv2-b2-cls.sdag.bin: 4af67229f4af32109389fa853df0e37962ebe1f32adef8d1aa6bc79e25df7f5d
+            weights.bin: cefa38fc958f1d851440cab7f17b279829c993565b323b1a739b397255ae416e
+          board_status: supported
+      c1200:
+        parts:
+        - package: hgnetv2-b2-cls-c1200
+          stage: null
+          path: model/c1200/hgnetv2-b2-cls-c1200
+          config: conversion/configs/c1200/hgnetv2-b2-cls-c1200/classify.yaml
+          benchmark: benchmarks/c1200/hgnetv2-b2-cls-c1200/classify.md
+          model_uid: 1251937765
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 224
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 14607051
+          files:
+            hgnetv2-b2-cls.ModelGraph.bin: 6904a1548ac7b8a57f8e958215f8a362ba61ec85ce99e3a8e5d6e1888d1f058d
+            hgnetv2-b2-cls.ModelGraph.bin.txt: e90668ab97365f4c2bbdfa07f66ef597217892cbbed5a6dcfb9d254973fe6650
+            hgnetv2-b2-cls.meta: 4a88e0f06d7ca6dce964ca36b8994c942de19696f54c4778a28977c29ec8e9c5
+            hgnetv2-b2-cls.sdag.bin: c7f8f4cd6dd792a3acf5a339824ca98d8289c4b334a2993972ddf4068a6bc4d8
+            weights.bin: b40612ef8f81b0a2327cee0bae07e44672e8a2935dfb5e0e67e71a12020a570e
+          board_status: supported
+  hgnetv2-b3-cls:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: hgnetv2-b3-cls-a1000
+          stage: null
+          path: model/a1000/hgnetv2-b3-cls-a1000
+          config: conversion/configs/a1000/hgnetv2-b3-cls-a1000/classify.yaml
+          benchmark: benchmarks/a1000/hgnetv2-b3-cls-a1000/classify.md
+          model_uid: 2257618787
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 224
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 20029776
+          files:
+            hgnetv2-b3-cls.ModelGraph.bin: 7fce4e2fc245618dfc9417e1ed9ebe1943f9c5bfe1d00ed6428491608d8b85a1
+            hgnetv2-b3-cls.ModelGraph.bin.txt: fd658e461e64d5987b4858c236ce79533fdd529ba2d7d93d7a23c46a445039d5
+            hgnetv2-b3-cls.meta: a297052d2cafa13b5ed2372167f00fe124906e3816c7e0806e489aa51df04553
+            hgnetv2-b3-cls.sdag.bin: e8f66607062ca7f8b063368deb706ce427ef7e580018b12f82e9d6a5a4132cbc
+            weights.bin: 9138f61bec9e4e2ca0a79df17ee46e6d7194747798a4324f451cc5e320e1c1b9
+          board_status: supported
+      c1200:
+        parts:
+        - package: hgnetv2-b3-cls-c1200
+          stage: null
+          path: model/c1200/hgnetv2-b3-cls-c1200
+          config: conversion/configs/c1200/hgnetv2-b3-cls-c1200/classify.yaml
+          benchmark: benchmarks/c1200/hgnetv2-b3-cls-c1200/classify.md
+          model_uid: 4173512254
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 224
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 20026638
+          files:
+            hgnetv2-b3-cls.ModelGraph.bin: 7fce4e2fc245618dfc9417e1ed9ebe1943f9c5bfe1d00ed6428491608d8b85a1
+            hgnetv2-b3-cls.ModelGraph.bin.txt: fd658e461e64d5987b4858c236ce79533fdd529ba2d7d93d7a23c46a445039d5
+            hgnetv2-b3-cls.meta: 9c7bd6fa32ae740186f584e2292ee5426d82fe6bcd759c254894fdbdf3effc01
+            hgnetv2-b3-cls.sdag.bin: dab619a7c7eb05acd378f7377f3e8eb1233a844fd8659162ec44ca0f57b9b137
+            weights.bin: 495b531ce181d964fc388ff35c3818fbd098438b786df487bf821321b4781a69
+          board_status: supported
+  hgnetv2-b4-cls:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: hgnetv2-b4-cls-a1000
+          stage: null
+          path: model/a1000/hgnetv2-b4-cls-a1000
+          config: conversion/configs/a1000/hgnetv2-b4-cls-a1000/classify.yaml
+          benchmark: benchmarks/a1000/hgnetv2-b4-cls-a1000/classify.md
+          model_uid: 1105506589
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 224
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 24417040
+          files:
+            hgnetv2-b4-cls.ModelGraph.bin: 7fce4e2fc245618dfc9417e1ed9ebe1943f9c5bfe1d00ed6428491608d8b85a1
+            hgnetv2-b4-cls.ModelGraph.bin.txt: fd658e461e64d5987b4858c236ce79533fdd529ba2d7d93d7a23c46a445039d5
+            hgnetv2-b4-cls.meta: 5204b87ddb6e8e1750216cde081224ae66be9dbee2547994a09c0060c85c523d
+            hgnetv2-b4-cls.sdag.bin: 96401198acc6b2ec51362c707899332f8a819e77c684ccb818ec1f859088865c
+            weights.bin: bb816d4f8845f84770d8bc775be2576319adc50ff27a21dc8cd960801c0569f4
+          board_status: supported
+      c1200:
+        parts:
+        - package: hgnetv2-b4-cls-c1200
+          stage: null
+          path: model/c1200/hgnetv2-b4-cls-c1200
+          config: conversion/configs/c1200/hgnetv2-b4-cls-c1200/classify.yaml
+          benchmark: benchmarks/c1200/hgnetv2-b4-cls-c1200/classify.md
+          model_uid: 1760735993
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 224
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 24414158
+          files:
+            hgnetv2-b4-cls.ModelGraph.bin: 7fce4e2fc245618dfc9417e1ed9ebe1943f9c5bfe1d00ed6428491608d8b85a1
+            hgnetv2-b4-cls.ModelGraph.bin.txt: fd658e461e64d5987b4858c236ce79533fdd529ba2d7d93d7a23c46a445039d5
+            hgnetv2-b4-cls.meta: 49e842b2c13b61f55f38e942f2b10f575275e0ed5787c1b3065cf1fe7a3c4410
+            hgnetv2-b4-cls.sdag.bin: aa15ef1be10568ccaecf32af02fbd0dbe945be37ceba5f1d9449398eb8cfc6ab
+            weights.bin: 8dbb2ce0747b6eea2b7c118819e0cc7178f63a9ee017512cfc0fe2e14a67b12c
+          board_status: supported
+  hgnetv2-b5-cls:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: hgnetv2-b5-cls-a1000
+          stage: null
+          path: model/a1000/hgnetv2-b5-cls-a1000
+          config: conversion/configs/a1000/hgnetv2-b5-cls-a1000/classify.yaml
+          benchmark: benchmarks/a1000/hgnetv2-b5-cls-a1000/classify.md
+          model_uid: 3539810459
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 224
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 47402812
+          files:
+            hgnetv2-b5-cls.ModelGraph.bin: 6168c7a3a26f285872027487bc7a3ba241202a83f3d098fb4bcc2f41e49a26d9
+            hgnetv2-b5-cls.ModelGraph.bin.txt: b918218c64075989b64f4ab52e30b9134c078e5d46365ebc9b00f03caec03fae
+            hgnetv2-b5-cls.meta: 6bc344412054e4c6eeeac76847547b7153073ec19aee176e272b9fdaf12b8112
+            hgnetv2-b5-cls.sdag.bin: dfaac6d0fba9aee5b33eb8b0f7f08c0b28d5190126c4c5d76ba702dc15ae0b2d
+            weights.bin: d8ba6046a425c9be51e3be69d0ed1fa8398f6b00fd7ff37429e22d5d46fb210f
+          board_status: supported
+      c1200:
+        parts:
+        - package: hgnetv2-b5-cls-c1200
+          stage: null
+          path: model/c1200/hgnetv2-b5-cls-c1200
+          config: conversion/configs/c1200/hgnetv2-b5-cls-c1200/classify.yaml
+          benchmark: benchmarks/c1200/hgnetv2-b5-cls-c1200/classify.md
+          model_uid: 3952945000
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 224
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 47399930
+          files:
+            hgnetv2-b5-cls.ModelGraph.bin: 6168c7a3a26f285872027487bc7a3ba241202a83f3d098fb4bcc2f41e49a26d9
+            hgnetv2-b5-cls.ModelGraph.bin.txt: b918218c64075989b64f4ab52e30b9134c078e5d46365ebc9b00f03caec03fae
+            hgnetv2-b5-cls.meta: c56459f37450d98b81ea72b384707084e28fe9193e696129d4d33b95addc9807
+            hgnetv2-b5-cls.sdag.bin: 69e5c4576261ead84df6b633719b301c3c20c18cb27536c2ba281c8486e19065
+            weights.bin: 5da91d4a57a334b4e4262b8fbebd671925c72cf61ffd0de9d363dc25a5c58dd0
+          board_status: supported
+  hgnetv2-b6-cls:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: hgnetv2-b6-cls-a1000
+          stage: null
+          path: model/a1000/hgnetv2-b6-cls-a1000
+          config: conversion/configs/a1000/hgnetv2-b6-cls-a1000/classify.yaml
+          benchmark: benchmarks/a1000/hgnetv2-b6-cls-a1000/classify.md
+          model_uid: 4104291269
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 224
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 88573013
+          files:
+            hgnetv2-b6-cls.ModelGraph.bin: c633e390dc360372c411e7343a792a39ffb16d591e3da5a87495ce04b256460d
+            hgnetv2-b6-cls.ModelGraph.bin.txt: d485d271a0559afba74862e577a564e4bbc7d7ce7d428265b8f4c16110a99ff6
+            hgnetv2-b6-cls.meta: 1ef60ed07aba4fd829aa14a7732bf9fddd308ca630e1fbcca8c9ad7ca6fdeccb
+            hgnetv2-b6-cls.sdag.bin: 42bee25c8d2d3072f13ed68d981520fae32ac8525078c33acca211406315a7f1
+            weights.bin: 2f15db1d52ad50c572d8fc0e2cf3d025f4452407bd7a464ad7257cdc05550467
+          board_status: supported
+      c1200:
+        parts:
+        - package: hgnetv2-b6-cls-c1200
+          stage: null
+          path: model/c1200/hgnetv2-b6-cls-c1200
+          config: conversion/configs/c1200/hgnetv2-b6-cls-c1200/classify.yaml
+          benchmark: benchmarks/c1200/hgnetv2-b6-cls-c1200/classify.md
+          model_uid: 3604742757
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 224
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 88569107
+          files:
+            hgnetv2-b6-cls.ModelGraph.bin: c633e390dc360372c411e7343a792a39ffb16d591e3da5a87495ce04b256460d
+            hgnetv2-b6-cls.ModelGraph.bin.txt: d485d271a0559afba74862e577a564e4bbc7d7ce7d428265b8f4c16110a99ff6
+            hgnetv2-b6-cls.meta: a04eba8b723d52e89ef4c4bf14c6d8ec25f0c38457ff288b5ac9a6a881bba5be
+            hgnetv2-b6-cls.sdag.bin: ffc2b038aaea598bed9ac78e3683565c806a94fc222895e1ba00d5753778b96c
+            weights.bin: ebe4b2f4cb3b2b97199db925af2f24b934ff37465479c1c504b276be7eabbd7e
+          board_status: supported
