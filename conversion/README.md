@@ -19,19 +19,19 @@ bstnnx_run --config configs/c1200/hgnetv2-b0-cls-c1200/classify.yaml
 
 ## Compile configs
 
-| Chip | Package | Config | Float model (`model_path`) | Included | Calibration input |
+| Platform | Package | Config | Float model (`model_path`) | Included | Calibration input |
 |-|-|-|-|-|-|
-| A1000 | `hgnetv2-b0-cls-a1000` | [configs/a1000/hgnetv2-b0-cls-a1000/classify.yaml](configs/a1000/hgnetv2-b0-cls-a1000/classify.yaml) | `./assets/hgnetv2-b0-cls/hgnetv2-b0-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
-| C1200 | `hgnetv2-b0-cls-c1200` | [configs/c1200/hgnetv2-b0-cls-c1200/classify.yaml](configs/c1200/hgnetv2-b0-cls-c1200/classify.yaml) | `./assets/hgnetv2-b0-cls/hgnetv2-b0-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
-| A1000 | `hgnetv2-b1-cls-a1000` | [configs/a1000/hgnetv2-b1-cls-a1000/classify.yaml](configs/a1000/hgnetv2-b1-cls-a1000/classify.yaml) | `./assets/hgnetv2-b1-cls/hgnetv2-b1-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
-| C1200 | `hgnetv2-b1-cls-c1200` | [configs/c1200/hgnetv2-b1-cls-c1200/classify.yaml](configs/c1200/hgnetv2-b1-cls-c1200/classify.yaml) | `./assets/hgnetv2-b1-cls/hgnetv2-b1-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
-| A1000 | `hgnetv2-b2-cls-a1000` | [configs/a1000/hgnetv2-b2-cls-a1000/classify.yaml](configs/a1000/hgnetv2-b2-cls-a1000/classify.yaml) | `./assets/hgnetv2-b2-cls/hgnetv2-b2-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
-| C1200 | `hgnetv2-b2-cls-c1200` | [configs/c1200/hgnetv2-b2-cls-c1200/classify.yaml](configs/c1200/hgnetv2-b2-cls-c1200/classify.yaml) | `./assets/hgnetv2-b2-cls/hgnetv2-b2-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
-| A1000 | `hgnetv2-b3-cls-a1000` | [configs/a1000/hgnetv2-b3-cls-a1000/classify.yaml](configs/a1000/hgnetv2-b3-cls-a1000/classify.yaml) | `./assets/hgnetv2-b3-cls/hgnetv2-b3-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
-| C1200 | `hgnetv2-b3-cls-c1200` | [configs/c1200/hgnetv2-b3-cls-c1200/classify.yaml](configs/c1200/hgnetv2-b3-cls-c1200/classify.yaml) | `./assets/hgnetv2-b3-cls/hgnetv2-b3-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
-| A1000 | `hgnetv2-b4-cls-a1000` | [configs/a1000/hgnetv2-b4-cls-a1000/classify.yaml](configs/a1000/hgnetv2-b4-cls-a1000/classify.yaml) | `./assets/hgnetv2-b4-cls/hgnetv2-b4-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
-| C1200 | `hgnetv2-b4-cls-c1200` | [configs/c1200/hgnetv2-b4-cls-c1200/classify.yaml](configs/c1200/hgnetv2-b4-cls-c1200/classify.yaml) | `./assets/hgnetv2-b4-cls/hgnetv2-b4-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
-| A1000 | `hgnetv2-b5-cls-a1000` | [configs/a1000/hgnetv2-b5-cls-a1000/classify.yaml](configs/a1000/hgnetv2-b5-cls-a1000/classify.yaml) | `./assets/hgnetv2-b5-cls/hgnetv2-b5-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
-| C1200 | `hgnetv2-b5-cls-c1200` | [configs/c1200/hgnetv2-b5-cls-c1200/classify.yaml](configs/c1200/hgnetv2-b5-cls-c1200/classify.yaml) | `./assets/hgnetv2-b5-cls/hgnetv2-b5-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
-| A1000 | `hgnetv2-b6-cls-a1000` | [configs/a1000/hgnetv2-b6-cls-a1000/classify.yaml](configs/a1000/hgnetv2-b6-cls-a1000/classify.yaml) | `./assets/hgnetv2-b6-cls/hgnetv2-b6-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
-| C1200 | `hgnetv2-b6-cls-c1200` | [configs/c1200/hgnetv2-b6-cls-c1200/classify.yaml](configs/c1200/hgnetv2-b6-cls-c1200/classify.yaml) | `./assets/hgnetv2-b6-cls/hgnetv2-b6-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
+| NX-3000-D008-M | `hgnetv2-b0-cls-a1000` | [configs/a1000/hgnetv2-b0-cls-a1000/classify.yaml](configs/a1000/hgnetv2-b0-cls-a1000/classify.yaml) | `./assets/hgnetv2-b0-cls/hgnetv2-b0-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
+| NX-5000-D016-M | `hgnetv2-b0-cls-c1200` | [configs/c1200/hgnetv2-b0-cls-c1200/classify.yaml](configs/c1200/hgnetv2-b0-cls-c1200/classify.yaml) | `./assets/hgnetv2-b0-cls/hgnetv2-b0-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
+| NX-3000-D008-M | `hgnetv2-b1-cls-a1000` | [configs/a1000/hgnetv2-b1-cls-a1000/classify.yaml](configs/a1000/hgnetv2-b1-cls-a1000/classify.yaml) | `./assets/hgnetv2-b1-cls/hgnetv2-b1-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
+| NX-5000-D016-M | `hgnetv2-b1-cls-c1200` | [configs/c1200/hgnetv2-b1-cls-c1200/classify.yaml](configs/c1200/hgnetv2-b1-cls-c1200/classify.yaml) | `./assets/hgnetv2-b1-cls/hgnetv2-b1-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
+| NX-3000-D008-M | `hgnetv2-b2-cls-a1000` | [configs/a1000/hgnetv2-b2-cls-a1000/classify.yaml](configs/a1000/hgnetv2-b2-cls-a1000/classify.yaml) | `./assets/hgnetv2-b2-cls/hgnetv2-b2-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
+| NX-5000-D016-M | `hgnetv2-b2-cls-c1200` | [configs/c1200/hgnetv2-b2-cls-c1200/classify.yaml](configs/c1200/hgnetv2-b2-cls-c1200/classify.yaml) | `./assets/hgnetv2-b2-cls/hgnetv2-b2-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
+| NX-3000-D008-M | `hgnetv2-b3-cls-a1000` | [configs/a1000/hgnetv2-b3-cls-a1000/classify.yaml](configs/a1000/hgnetv2-b3-cls-a1000/classify.yaml) | `./assets/hgnetv2-b3-cls/hgnetv2-b3-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
+| NX-5000-D016-M | `hgnetv2-b3-cls-c1200` | [configs/c1200/hgnetv2-b3-cls-c1200/classify.yaml](configs/c1200/hgnetv2-b3-cls-c1200/classify.yaml) | `./assets/hgnetv2-b3-cls/hgnetv2-b3-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
+| NX-3000-D008-M | `hgnetv2-b4-cls-a1000` | [configs/a1000/hgnetv2-b4-cls-a1000/classify.yaml](configs/a1000/hgnetv2-b4-cls-a1000/classify.yaml) | `./assets/hgnetv2-b4-cls/hgnetv2-b4-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
+| NX-5000-D016-M | `hgnetv2-b4-cls-c1200` | [configs/c1200/hgnetv2-b4-cls-c1200/classify.yaml](configs/c1200/hgnetv2-b4-cls-c1200/classify.yaml) | `./assets/hgnetv2-b4-cls/hgnetv2-b4-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
+| NX-3000-D008-M | `hgnetv2-b5-cls-a1000` | [configs/a1000/hgnetv2-b5-cls-a1000/classify.yaml](configs/a1000/hgnetv2-b5-cls-a1000/classify.yaml) | `./assets/hgnetv2-b5-cls/hgnetv2-b5-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
+| NX-5000-D016-M | `hgnetv2-b5-cls-c1200` | [configs/c1200/hgnetv2-b5-cls-c1200/classify.yaml](configs/c1200/hgnetv2-b5-cls-c1200/classify.yaml) | `./assets/hgnetv2-b5-cls/hgnetv2-b5-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
+| NX-3000-D008-M | `hgnetv2-b6-cls-a1000` | [configs/a1000/hgnetv2-b6-cls-a1000/classify.yaml](configs/a1000/hgnetv2-b6-cls-a1000/classify.yaml) | `./assets/hgnetv2-b6-cls/hgnetv2-b6-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |
+| NX-5000-D016-M | `hgnetv2-b6-cls-c1200` | [configs/c1200/hgnetv2-b6-cls-c1200/classify.yaml](configs/c1200/hgnetv2-b6-cls-c1200/classify.yaml) | `./assets/hgnetv2-b6-cls/hgnetv2-b6-cls.onnx` | Yes | `./calibration_npy/hgnetv2` |

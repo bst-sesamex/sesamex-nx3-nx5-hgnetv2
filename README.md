@@ -2,9 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # HGNetV2
 
-Target platforms are NX-3 (Kalos board, A1000 chip) and NX-5 (Aura board, C1200 chip).
+Supported platforms: **NX-3000-D008-M** and **NX-5000-D016-M**.
 
-PaddleClas / timm HGNetV2 image classification backbone family (`B0` through `B6`, ImageNet-1k 1000 classes). Models are compiled with BSTNNX 8.3.1 for Black Sesame NX-3 (A1000) and NX-5 (C1200); this repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
+PaddleClas / timm HGNetV2 image classification backbone family (`B0` through `B6`, ImageNet-1k 1000 classes). Models are compiled with BSTNNX 8.3.1 for both platforms. This repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
 
 ## Overview
 
@@ -23,7 +23,7 @@ Training code is not part of this repository.
 
 ## Supported models
 
-| Model | Task | Input | Parts | NX-3 (A1000) equivalent FPS | NX-5 (C1200) equivalent FPS |
+| Model | Task | Input | Parts | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `hgnetv2-b0-cls` | Image classification | 1x3x224x224 | 1 | [318.43](benchmarks/a1000/hgnetv2-b0-cls-a1000/classify.md) | [627.68](benchmarks/c1200/hgnetv2-b0-cls-c1200/classify.md) |
 | `hgnetv2-b1-cls` | Image classification | 1x3x224x224 | 1 | [314.02](benchmarks/a1000/hgnetv2-b1-cls-a1000/classify.md) | [577.15](benchmarks/c1200/hgnetv2-b1-cls-c1200/classify.md) |
@@ -37,7 +37,7 @@ Each package runs with random inputs and batch size 1. After one warm-up, a mono
 
 ## Accuracy
 
-| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3 (A1000) INT8 | NX-5 (C1200) INT8 |
+| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3000-D008-M (INT8) | NX-5000-D016-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `hgnetv2-b0-cls` | Imagenette2-320 val (3925 images) | Top-1 / Top-5 (%) | 82.80 / 96.61 | - | 82.45 / 95.82 |
 | `hgnetv2-b1-cls` | Imagenette2-320 val (3925 images) | Top-1 / Top-5 (%) | 84.31 / 97.53 | - | 83.77 / 97.32 |
@@ -51,22 +51,22 @@ For the evaluation method, see [evaluator/README.md](./evaluator/README.md).
 
 ## Model packages
 
-| Chip | Model | Package directories (execution order) | Size | Config | Report |
+| Platform | Model | Package directories (execution order) | Size | Config | Report |
 |-|-|-|-:|-|-|
-| A1000 | `hgnetv2-b0-cls` | `hgnetv2-b0-cls-a1000` | 8.2 MiB | [1](conversion/configs/a1000/hgnetv2-b0-cls-a1000/classify.yaml) | [1](benchmarks/a1000/hgnetv2-b0-cls-a1000/classify.md) |
-| C1200 | `hgnetv2-b0-cls` | `hgnetv2-b0-cls-c1200` | 8.2 MiB | [1](conversion/configs/c1200/hgnetv2-b0-cls-c1200/classify.yaml) | [1](benchmarks/c1200/hgnetv2-b0-cls-c1200/classify.md) |
-| A1000 | `hgnetv2-b1-cls` | `hgnetv2-b1-cls-a1000` | 8.6 MiB | [1](conversion/configs/a1000/hgnetv2-b1-cls-a1000/classify.yaml) | [1](benchmarks/a1000/hgnetv2-b1-cls-a1000/classify.md) |
-| C1200 | `hgnetv2-b1-cls` | `hgnetv2-b1-cls-c1200` | 8.6 MiB | [1](conversion/configs/c1200/hgnetv2-b1-cls-c1200/classify.yaml) | [1](benchmarks/c1200/hgnetv2-b1-cls-c1200/classify.md) |
-| A1000 | `hgnetv2-b2-cls` | `hgnetv2-b2-cls-a1000` | 13.9 MiB | [1](conversion/configs/a1000/hgnetv2-b2-cls-a1000/classify.yaml) | [1](benchmarks/a1000/hgnetv2-b2-cls-a1000/classify.md) |
-| C1200 | `hgnetv2-b2-cls` | `hgnetv2-b2-cls-c1200` | 13.9 MiB | [1](conversion/configs/c1200/hgnetv2-b2-cls-c1200/classify.yaml) | [1](benchmarks/c1200/hgnetv2-b2-cls-c1200/classify.md) |
-| A1000 | `hgnetv2-b3-cls` | `hgnetv2-b3-cls-a1000` | 19.1 MiB | [1](conversion/configs/a1000/hgnetv2-b3-cls-a1000/classify.yaml) | [1](benchmarks/a1000/hgnetv2-b3-cls-a1000/classify.md) |
-| C1200 | `hgnetv2-b3-cls` | `hgnetv2-b3-cls-c1200` | 19.1 MiB | [1](conversion/configs/c1200/hgnetv2-b3-cls-c1200/classify.yaml) | [1](benchmarks/c1200/hgnetv2-b3-cls-c1200/classify.md) |
-| A1000 | `hgnetv2-b4-cls` | `hgnetv2-b4-cls-a1000` | 23.3 MiB | [1](conversion/configs/a1000/hgnetv2-b4-cls-a1000/classify.yaml) | [1](benchmarks/a1000/hgnetv2-b4-cls-a1000/classify.md) |
-| C1200 | `hgnetv2-b4-cls` | `hgnetv2-b4-cls-c1200` | 23.3 MiB | [1](conversion/configs/c1200/hgnetv2-b4-cls-c1200/classify.yaml) | [1](benchmarks/c1200/hgnetv2-b4-cls-c1200/classify.md) |
-| A1000 | `hgnetv2-b5-cls` | `hgnetv2-b5-cls-a1000` | 45.2 MiB | [1](conversion/configs/a1000/hgnetv2-b5-cls-a1000/classify.yaml) | [1](benchmarks/a1000/hgnetv2-b5-cls-a1000/classify.md) |
-| C1200 | `hgnetv2-b5-cls` | `hgnetv2-b5-cls-c1200` | 45.2 MiB | [1](conversion/configs/c1200/hgnetv2-b5-cls-c1200/classify.yaml) | [1](benchmarks/c1200/hgnetv2-b5-cls-c1200/classify.md) |
-| A1000 | `hgnetv2-b6-cls` | `hgnetv2-b6-cls-a1000` | 84.5 MiB | [1](conversion/configs/a1000/hgnetv2-b6-cls-a1000/classify.yaml) | [1](benchmarks/a1000/hgnetv2-b6-cls-a1000/classify.md) |
-| C1200 | `hgnetv2-b6-cls` | `hgnetv2-b6-cls-c1200` | 84.5 MiB | [1](conversion/configs/c1200/hgnetv2-b6-cls-c1200/classify.yaml) | [1](benchmarks/c1200/hgnetv2-b6-cls-c1200/classify.md) |
+| NX-3000-D008-M | `hgnetv2-b0-cls` | `hgnetv2-b0-cls-a1000` | 8.2 MiB | [1](conversion/configs/a1000/hgnetv2-b0-cls-a1000/classify.yaml) | [1](benchmarks/a1000/hgnetv2-b0-cls-a1000/classify.md) |
+| NX-5000-D016-M | `hgnetv2-b0-cls` | `hgnetv2-b0-cls-c1200` | 8.2 MiB | [1](conversion/configs/c1200/hgnetv2-b0-cls-c1200/classify.yaml) | [1](benchmarks/c1200/hgnetv2-b0-cls-c1200/classify.md) |
+| NX-3000-D008-M | `hgnetv2-b1-cls` | `hgnetv2-b1-cls-a1000` | 8.6 MiB | [1](conversion/configs/a1000/hgnetv2-b1-cls-a1000/classify.yaml) | [1](benchmarks/a1000/hgnetv2-b1-cls-a1000/classify.md) |
+| NX-5000-D016-M | `hgnetv2-b1-cls` | `hgnetv2-b1-cls-c1200` | 8.6 MiB | [1](conversion/configs/c1200/hgnetv2-b1-cls-c1200/classify.yaml) | [1](benchmarks/c1200/hgnetv2-b1-cls-c1200/classify.md) |
+| NX-3000-D008-M | `hgnetv2-b2-cls` | `hgnetv2-b2-cls-a1000` | 13.9 MiB | [1](conversion/configs/a1000/hgnetv2-b2-cls-a1000/classify.yaml) | [1](benchmarks/a1000/hgnetv2-b2-cls-a1000/classify.md) |
+| NX-5000-D016-M | `hgnetv2-b2-cls` | `hgnetv2-b2-cls-c1200` | 13.9 MiB | [1](conversion/configs/c1200/hgnetv2-b2-cls-c1200/classify.yaml) | [1](benchmarks/c1200/hgnetv2-b2-cls-c1200/classify.md) |
+| NX-3000-D008-M | `hgnetv2-b3-cls` | `hgnetv2-b3-cls-a1000` | 19.1 MiB | [1](conversion/configs/a1000/hgnetv2-b3-cls-a1000/classify.yaml) | [1](benchmarks/a1000/hgnetv2-b3-cls-a1000/classify.md) |
+| NX-5000-D016-M | `hgnetv2-b3-cls` | `hgnetv2-b3-cls-c1200` | 19.1 MiB | [1](conversion/configs/c1200/hgnetv2-b3-cls-c1200/classify.yaml) | [1](benchmarks/c1200/hgnetv2-b3-cls-c1200/classify.md) |
+| NX-3000-D008-M | `hgnetv2-b4-cls` | `hgnetv2-b4-cls-a1000` | 23.3 MiB | [1](conversion/configs/a1000/hgnetv2-b4-cls-a1000/classify.yaml) | [1](benchmarks/a1000/hgnetv2-b4-cls-a1000/classify.md) |
+| NX-5000-D016-M | `hgnetv2-b4-cls` | `hgnetv2-b4-cls-c1200` | 23.3 MiB | [1](conversion/configs/c1200/hgnetv2-b4-cls-c1200/classify.yaml) | [1](benchmarks/c1200/hgnetv2-b4-cls-c1200/classify.md) |
+| NX-3000-D008-M | `hgnetv2-b5-cls` | `hgnetv2-b5-cls-a1000` | 45.2 MiB | [1](conversion/configs/a1000/hgnetv2-b5-cls-a1000/classify.yaml) | [1](benchmarks/a1000/hgnetv2-b5-cls-a1000/classify.md) |
+| NX-5000-D016-M | `hgnetv2-b5-cls` | `hgnetv2-b5-cls-c1200` | 45.2 MiB | [1](conversion/configs/c1200/hgnetv2-b5-cls-c1200/classify.yaml) | [1](benchmarks/c1200/hgnetv2-b5-cls-c1200/classify.md) |
+| NX-3000-D008-M | `hgnetv2-b6-cls` | `hgnetv2-b6-cls-a1000` | 84.5 MiB | [1](conversion/configs/a1000/hgnetv2-b6-cls-a1000/classify.yaml) | [1](benchmarks/a1000/hgnetv2-b6-cls-a1000/classify.md) |
+| NX-5000-D016-M | `hgnetv2-b6-cls` | `hgnetv2-b6-cls-c1200` | 84.5 MiB | [1](conversion/configs/c1200/hgnetv2-b6-cls-c1200/classify.yaml) | [1](benchmarks/c1200/hgnetv2-b6-cls-c1200/classify.md) |
 
 The model packages are stored in this repository under `model/<chip>/<package>/` and can be used on the board right after cloning. Run `sh tools/verify.sh --chip <chip> <model>` to check every file against the SHA256 in `manifest.yaml`.
 
@@ -97,10 +97,10 @@ read -r -p "PyBSNN wheel path: " PYBSNN_WHEEL
 sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
-Start at the repository root on the board. The C++ demo requires CMake, a C++17 compiler and development files for OpenCV, libbsnnrt and libbsrpc. The build directory uses the chip suffix expected by the launcher. Use `CHIP=a1000` on Kalos or `CHIP=c1200` on Aura.
+Start at the repository root on the board. The C++ demo requires CMake, a C++17 compiler and development files for OpenCV, libbsnnrt and libbsrpc. The build directory uses the chip suffix expected by the launcher. Use `CHIP=a1000` on NX-3000-D008-M or `CHIP=c1200` on NX-5000-D016-M.
 
 ```bash
-# On the board, from the repository root (use --chip a1000 on NX-3 where supported)
+# On the board, from the repository root (use --chip a1000 on NX-3000-D008-M where supported)
 CHIP=c1200
 python3 tools/zoo.py list
 sh tools/verify.sh --chip "$CHIP" hgnetv2-b0-cls
